@@ -23,7 +23,7 @@
 // @grant        GM_unregisterMenuCommand
 // ==/UserScript==
 
-/** 
+/**
 ## Changelog
 
 * 0.11.6（2026-02-01）:
@@ -54,7 +54,7 @@
 /***/ 227:
 /***/ (function(module, exports, __webpack_require__) {
 
-var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;(function(a,b){if(true)!(__WEBPACK_AMD_DEFINE_ARRAY__ = [], __WEBPACK_AMD_DEFINE_FACTORY__ = (b),
+  var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;(function(a,b){if(true)!(__WEBPACK_AMD_DEFINE_ARRAY__ = [], __WEBPACK_AMD_DEFINE_FACTORY__ = (b),
 		__WEBPACK_AMD_DEFINE_RESULT__ = (typeof __WEBPACK_AMD_DEFINE_FACTORY__ === 'function' ?
 		(__WEBPACK_AMD_DEFINE_FACTORY__.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__)) : __WEBPACK_AMD_DEFINE_FACTORY__),
 		__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));else {}})(this,function(){"use strict";function b(a,b){return"undefined"==typeof b?b={autoBom:!1}:"object"!=typeof b&&(console.warn("Deprecated: Expected third argument to be a object"),b={autoBom:!b}),b.autoBom&&/^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(a.type)?new Blob(["\uFEFF",a],{type:a.type}):a}function c(a,b,c){var d=new XMLHttpRequest;d.open("GET",a),d.responseType="blob",d.onload=function(){g(d.response,b,c)},d.onerror=function(){console.error("could not download file")},d.send()}function d(a){var b=new XMLHttpRequest;b.open("HEAD",a,!1);try{b.send()}catch(a){}return 200<=b.status&&299>=b.status}function e(a){try{a.dispatchEvent(new MouseEvent("click"))}catch(c){var b=document.createEvent("MouseEvents");b.initMouseEvent("click",!0,!0,window,0,0,0,80,20,!1,!1,!1,!1,0,null),a.dispatchEvent(b)}}var f="object"==typeof window&&window.window===window?window:"object"==typeof self&&self.self===self?self:"object"==typeof __webpack_require__.g&&__webpack_require__.g.global===__webpack_require__.g?__webpack_require__.g:void 0,a=f.navigator&&/Macintosh/.test(navigator.userAgent)&&/AppleWebKit/.test(navigator.userAgent)&&!/Safari/.test(navigator.userAgent),g=f.saveAs||("object"!=typeof window||window!==f?function(){}:"download"in HTMLAnchorElement.prototype&&!a?function(b,g,h){var i=f.URL||f.webkitURL,j=document.createElement("a");g=g||b.name||"download",j.download=g,j.rel="noopener","string"==typeof b?(j.href=b,j.origin===location.origin?e(j):d(j.href)?c(b,g,h):e(j,j.target="_blank")):(j.href=i.createObjectURL(b),setTimeout(function(){i.revokeObjectURL(j.href)},4E4),setTimeout(function(){e(j)},0))}:"msSaveOrOpenBlob"in navigator?function(f,g,h){if(g=g||f.name||"download","string"!=typeof f)navigator.msSaveOrOpenBlob(b(f,h),g);else if(d(f))c(f,g,h);else{var i=document.createElement("a");i.href=f,i.target="_blank",setTimeout(function(){e(i)})}}:function(b,d,e,g){if(g=g||open("","_blank"),g&&(g.document.title=g.document.body.innerText="downloading..."),"string"==typeof b)return c(b,d,e);var h="application/octet-stream"===b.type,i=/constructor/i.test(f.HTMLElement)||f.safari,j=/CriOS\/[\d]+/.test(navigator.userAgent);if((j||h&&i||a)&&"undefined"!=typeof FileReader){var k=new FileReader;k.onloadend=function(){var a=k.result;a=j?a:a.replace(/^data:[^;]*;/,"data:attachment/file;"),g?g.location.href=a:location=a,g=null},k.readAsDataURL(b)}else{var l=f.URL||f.webkitURL,m=l.createObjectURL(b);g?g.location=m:location.href=m,g=null,setTimeout(function(){l.revokeObjectURL(m)},4E4)}});f.saveAs=g.saveAs=g, true&&(module.exports=g)});
@@ -2626,6 +2626,7 @@ function detectType(dom, bt, ev) {
      * 标题，链接，作者名，赞数，评论数，创建时间，修改时间
      * (author.badge ? ('\nauthor_badge: ' + author.badge) : '')
      */
+
     const getFrontmatter = () => {
         let fm = '---'
             + '\ntitle: ' + title
@@ -2799,7 +2800,7 @@ function detectType(dom, bt, ev) {
     if (button == 'copy') {
         try {
             // @ts-ignore
-            var copy_save_fm = GM_getValue("copy_save_fm"), 
+            var copy_save_fm = GM_getValue("copy_save_fm"),
             // @ts-ignore
             copy_save_cm = GM_getValue("copy_save_cm");
         }
@@ -4367,28 +4368,28 @@ function addParseButton(ContentItem, itemId) {
  * 2 点击评论区查看子评论
  * 3 点击评论区查看全部评论（div.css-wu78cf）（折叠评论css-1r40vb1）
  * 4 打开Modal后，点击Modal内查看子评论（css-tpyajk下才是真的评论区）不可能在点击时直接获取ID
- * 
+ *
  * 计划：
  * 1
  * 点击时查找主人ID，延时触发添加按钮（同时会添加事件）
  * 问题是在 4 时仍然找不到
- * 
+ *
  * 2
  * 点击 123 时查找主人ID并存入window，延时触发添加按钮，不传ID
  * 点击 4 时只延时触发添加按钮，不传ID
  * 使用按钮时如果没有主人ID（发生在由 1234 创造的 Modal 内按钮），使用window中的
  * 延时后只在Modal内添加（ 1 有时并不会创造Modal，此时由滚动添加）
- * 
+ *
  * 3
  * （可替代非Modal场景）
  * 点击 123 时查找主人ID，延时添加到 Modal DOM 上，延时触发添加按钮，不传ID
  * 点击 1 时额外判断如果延时后没有Modal，就传ID添加按钮
  * 23时没有可以再试一次
  * 使用按钮时如果没有主人ID（发生在由 1234 创造的 Modal 内按钮），使用 Modal DOM 中的
- * 
- * 
+ *
+ *
  * 路线
- * 
+ *
  * 基本解析功能
  * 挂载按钮与事件
  * 合并入主程序
@@ -4398,7 +4399,7 @@ function addParseButton(ContentItem, itemId) {
  * 细节处理（筛选后显示、已关闭、待展开子项）
  * 人性化提示（保存正文前、暂存反馈）
  * 专栏与搜索结果页
- * 
+ *
  */
 /**
  * 调用后挂载document点击事件
@@ -4476,7 +4477,7 @@ const mountParseComments = () => {
 }
 
 /**
- * 
+ *
  * @param {HtmlElement} father 含有itemId zop
  * @param {HtmlElement} etg e.target
  * @returns {String}
@@ -4823,6 +4824,8 @@ const main = async () => {
                     const blob = new Blob([result.textString], { type: 'text/plain' });
                     (0,FileSaver_min.saveAs)(blob, result.title + ".md");
                     ButtonText.innerHTML = "下载成功✅<br>请看下载记录，以文本方式打开";
+                    // navigator.clipboard.writeText('[['+result.title+']]'); //加上这句，可以把文件名复制到剪贴板中，方便obsidian写笔记
+                    navigator.clipboard.writeText('['+result.title+']'+'(../SimpRead/'+result.title.replace(/ /g, "%20")+'.md)'); // 因为保存到的是摘录文件夹了，所以就写成这样了。replace(/ /g, "%20")是把所有的空格转义成%20
                     setTimeout(() => {
                         ButtonText.innerHTML = "下载为纯文本";
                     }, 5000);
