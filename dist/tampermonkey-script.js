@@ -2202,6 +2202,19 @@ const ZhihuLink2NormalLink = (link) => {
  * @param dom - The dom to get title.
  * @returns The title of the dom.
  */
+
+const uid = () =>{
+    // 获取当前时间并格式化为 "YYYY-MM-DDTHHMM-SS"
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}${minutes}-${seconds}`;
+}
+
 const getTitle = (dom, scene, type) => {
     let t;
     if (scene == "follow" || scene == "people" || scene == "collection" || scene == "pin") {
@@ -2629,6 +2642,8 @@ function detectType(dom, bt, ev) {
 
     const getFrontmatter = () => {
         let fm = '---'
+            + '\nuid: ' +  uid()  // 添加 uid 字段=备份时间
+            + '\nbackup_time: ' + uid() // 备份时间
             + '\ntitle: ' + title
             + '\nurl: ' + url
             + '\nauthor: ' + author.name
